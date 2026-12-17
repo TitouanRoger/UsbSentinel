@@ -1,0 +1,19 @@
+PackageIdentifier: TitouanRoger.UsbSentinel
+PackageVersion: {{VERSION}}
+PackageLocale: en-US
+Publisher: TitouanRoger
+PublisherUrl: https://github.com/TitouanRoger
+PackageName: UsbSentinel
+PackageUrl: https://github.com/TitouanRoger/UsbSentinel
+License: MIT
+LicenseUrl: https://github.com/TitouanRoger/UsbSentinel/blob/main/LICENSE
+ShortDescription: Audit of USB drives: security, integrity and speed
+Description: UsbSentinel scans a USB drive as soon as it is plugged in. It looks for autorun files, disguised executables, hidden BadUSB keyboards, virtual CD drives, fake capacity and slow or failing devices, then gives a score with advice on what to do.
+Tags:
+- usb
+- security
+- audit
+- malware
+- windows
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
