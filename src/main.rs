@@ -87,6 +87,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "UsbSentinel",
         options,
-        Box::new(move |cc| Ok(Box::new(app::App::new(cc, target, listener)))),
+        Box::new(move |cc| Ok(Box::new(app::App::new(cc, target, listener, background)))),
     )
 }

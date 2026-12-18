@@ -14,7 +14,6 @@ function Get-Sha256($name) {
 }
 
 $setup = Get-Sha256 "UsbSentinel-Setup.exe"
-$portable = Get-Sha256 "UsbSentinel.exe"
 $date = Get-Date -Format "yyyy-MM-dd"
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
@@ -26,12 +25,4 @@ foreach ($f in Get-ChildItem (Join-Path $root "winget") -Filter "*.yaml") {
     [System.IO.File]::WriteAllText((Join-Path $out $f.Name), $t, $utf8)
 }
 
-$scoopFile = Join-Path $root "scoop\usbsentinel.json"
-$scoop = Get-Content -Raw $scoopFile | ConvertFrom-Json
-$scoop.version = $Version
-$scoop.url = "$base/UsbSentinel.exe"
-$scoop.hash = $portable
-[System.IO.File]::WriteAllText($scoopFile, ($scoop | ConvertTo-Json -Depth 10), $utf8)
-
 Write-Host "winget : $out"
-Write-Host "scoop  : $scoopFile"

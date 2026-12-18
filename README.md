@@ -42,12 +42,11 @@ Télécharger `UsbSentinel-Setup.exe` (installeur) ou `UsbSentinel.exe` (portabl
 
 L'application cherche une nouvelle version au lancement et propose de la télécharger, de vérifier son empreinte puis de se remplacer elle-même. Cette recherche se désactive dans les paramètres.
 
-Avec un gestionnaire de paquets :
+Avec winget :
 
     winget install TitouanRoger.UsbSentinel
-    scoop install https://raw.githubusercontent.com/TitouanRoger/UsbSentinel/main/packaging/scoop/usbsentinel.json
 
-Les manifestes sont dans `packaging/` ; `packaging\update.ps1 -Version X.Y.Z` les remplit avec les empreintes de la release (pour winget, envoyer ensuite le dossier généré avec `wingetcreate submit`). Le manifeste Scoop contient une empreinte nulle tant que ce script n'a pas été lancé après la première release.
+Les manifestes winget sont dans `packaging/winget` ; `packaging\update.ps1 -Version X.Y.Z` les remplit avec l'empreinte de la release dans un dossier généré, à envoyer ensuite avec `wingetcreate submit`.
 
 Pour compiler soi-même, lancer `build.bat` (voir ci-dessous) : l'exécutable portable est `dist\UsbSentinel.exe`, et l'installeur `dist\UsbSentinel-Setup.exe` si [Inno Setup](https://jrsoftware.org/isinfo.php) est installé.
 

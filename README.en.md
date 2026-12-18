@@ -42,12 +42,11 @@ Download `UsbSentinel-Setup.exe` (installer) or `UsbSentinel.exe` (portable) fro
 
 The application checks for a new version at startup and offers to download it, verify its hash and replace itself. The check can be turned off in the settings.
 
-With a package manager:
+With winget:
 
     winget install TitouanRoger.UsbSentinel
-    scoop install https://raw.githubusercontent.com/TitouanRoger/UsbSentinel/main/packaging/scoop/usbsentinel.json
 
-The manifests are in `packaging/`; `packaging\update.ps1 -Version X.Y.Z` fills them with the release hashes (for winget, then submit the generated folder with `wingetcreate submit`). The Scoop manifest holds a null hash until that script has been run after the first release.
+The winget manifests are in `packaging/winget`; `packaging\update.ps1 -Version X.Y.Z` fills them with the release hash into a generated folder, to be submitted with `wingetcreate submit`.
 
 To build it yourself, run `build.bat` (see below): the portable executable is `dist\UsbSentinel.exe`, and the installer `dist\UsbSentinel-Setup.exe` if [Inno Setup](https://jrsoftware.org/isinfo.php) is installed.
 

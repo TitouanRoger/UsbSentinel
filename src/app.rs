@@ -20,6 +20,7 @@ pub struct App {
     logo: egui::TextureHandle,
     history: History,
     last_geometry: Option<[f32; 4]>,
+    hide_frames: Option<u8>,
     #[cfg(windows)]
     tray: Option<crate::tray::Tray>,
 }
@@ -29,6 +30,7 @@ impl App {
         cc: &eframe::CreationContext<'_>,
         target: Option<String>,
         listener: Option<std::net::TcpListener>,
+        background: bool,
     ) -> Self {
         let st = settings::load();
         theme::load_fonts(&cc.egui_ctx);
@@ -58,7 +60,12 @@ impl App {
                 force: true,
             });
         }
+        #[cfg(windows)]
+        let hide_frames = (background && tray.is_some()).then_some(0);
+        #[cfg(not(windows))]
+        let hide_frames = background.then_some(0);
         App {
+            hide_frames,
             engine,
             ui: Ui {
                 tab: 0,
@@ -411,6 +418,15 @@ impl eframe::App for App {
             theme::apply(ctx);
         }
         self.save_geometry(ctx);
+        if let Some(frames) = self.hide_frames {
+            if frames >= 1 {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                self.hide_frames = None;
+            } else {
+                self.hide_frames = Some(frames + 1);
+                ctx.request_repaint();
+            }
+        }
         if ctx.input(|i| i.viewport().close_requested()) {
             let to_tray = self.engine.lock().settings.tray_on_close && cfg!(windows);
             if to_tray {
